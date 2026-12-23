@@ -1,0 +1,72 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import '../styles/home.css';
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    </head>
+
+    <body>
+        <Header />
+
+        <main class="homepage">
+
+            <section class="hero">
+                <div class="hero-content">
+
+                    <span class="badge">
+                        Explore the Future of AI
+                    </span>
+
+                    <h1>
+                        AI Learning Hub
+                        <span>Making AI Simple</span>
+                    </h1>
+
+                    <p>
+                        Welcome to AI Learning Hub, your learning
+                        space for Artificial Intelligence,
+                        Machine Learning, Generative AI,
+                        and Agentic AI.
+                    </p>
+
+                    <p>
+                        Our mission is to simplify complex AI
+                        concepts through practical examples,
+                        tutorials, and real-world applications.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="/blog" class="primary-btn">
+                            Explore Blogs
+                        </a>
+
+                        <a href="/projects" class="secondary-btn">
+                            View Projects
+                        </a>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="mission">
+                <h2>Our Mission</h2>
+
+                <p>
+                    Whether you're a beginner or an experienced
+                    professional, explore AI concepts and
+                    build your knowledge step by step.
+                </p>
+            </section>
+
+        </main>
+
+        <Footer />
+    </body>
+</html>

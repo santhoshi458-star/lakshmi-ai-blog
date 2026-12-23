@@ -1,0 +1,128 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+import '../styles/projects.css';
+
+const projects = [
+  {
+    icon: '📚',
+    title: 'Retrieval-Augmented Generation (RAG)',
+    description:
+      'Explore how intelligent question-answering applications combine Large Language Models with document retrieval and vector databases.',
+    technologies: ['Python', 'LLMs', 'Vector Databases', 'RAG'],
+    category: 'Generative AI',
+  },
+  {
+    icon: '🤖',
+    title: 'Agentic AI',
+    description:
+      'Explore AI agents, tool calling, orchestration, and multi-agent systems through practical implementations.',
+    technologies: ['Python', 'LangGraph', 'MCP', 'AI Agents'],
+    category: 'Agentic AI',
+  },
+  {
+    icon: '📊',
+    title: 'Machine Learning',
+    description:
+      'Discover hands-on machine learning projects covering data preparation, model training, and evaluation.',
+    technologies: ['Python', 'Pandas', 'Scikit-learn', 'ML'],
+    category: 'Machine Learning',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title={`Projects | ${SITE_TITLE}`}
+      description={SITE_DESCRIPTION}
+    />
+  </head>
+
+  <body>
+    <Header />
+
+    <main class="projects-page">
+
+      <section class="projects-hero">
+        <div class="projects-hero-content">
+          <span class="projects-badge">Learn by Building</span>
+
+          <h1>AI Projects</h1>
+
+          <p>
+            Explore practical Artificial Intelligence,
+            Machine Learning, Generative AI, and Agentic AI
+            concepts through hands-on projects and
+            real-world applications.
+          </p>
+        </div>
+      </section>
+
+      <section class="projects-section">
+
+        <div class="projects-intro">
+          <h2>Explore Projects</h2>
+          <p>
+            From document-based question answering to
+            intelligent AI agents, discover how AI concepts
+            can be applied to practical problems.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          {projects.map((project) => (
+            <article class="project-card">
+
+              <div class="project-icon" aria-hidden="true">
+                {project.icon}
+              </div>
+
+              <span class="project-category">
+                {project.category}
+              </span>
+
+              <h3>{project.title}</h3>
+
+              <p class="project-description">
+                {project.description}
+              </p>
+
+              <div class="project-technologies">
+                {project.technologies.map((technology) => (
+                  <span class="tech-badge">
+                    {technology}
+                  </span>
+                ))}
+              </div>
+
+            </article>
+          ))}
+
+        </div>
+
+      </section>
+
+      <section class="projects-cta">
+        <h2>Explore More AI Concepts</h2>
+
+        <p>
+          Learn the fundamentals behind these technologies
+          through beginner-friendly articles and tutorials.
+        </p>
+
+        <a href="/blog" class="projects-cta-button">
+          Explore AI Blogs →
+        </a>
+      </section>
+
+    </main>
+
+    <Footer />
+  </body>
+</html>

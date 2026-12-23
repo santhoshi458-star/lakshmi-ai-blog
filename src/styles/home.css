@@ -1,0 +1,98 @@
+.homepage {
+    max-width: 100%;
+    padding: 0;
+}
+
+.homepage .hero {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    padding: 100px 24px;
+    text-align: center;
+}
+
+.homepage .hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.homepage .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+}
+
+.homepage .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.homepage .hero h1 span {
+    display: block;
+    color: #60a5fa;
+}
+
+.homepage .hero p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #dbeafe;
+    max-width: 750px;
+    margin: 20px auto;
+}
+
+.homepage .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.homepage .primary-btn {
+    background: #3b82f6;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.homepage .secondary-btn {
+    border: 1px solid #93c5fd;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.homepage .mission {
+    background: #f1f5f9;
+    padding: 70px 24px;
+    text-align: center;
+}
+
+.homepage .mission h2 {
+    color: #0f172a;
+    font-size: 2rem;
+}
+
+.homepage .mission p {
+    color: #475569;
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .homepage .hero {
+        padding: 65px 20px;
+    }
+
+    .homepage .hero h1 {
+        font-size: 2.4rem;
+    }
+}

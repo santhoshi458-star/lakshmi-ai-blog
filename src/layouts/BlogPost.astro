@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+
+import '../styles/blog-post.css';
+
+type TocHeading = {
+    depth: number;
+    slug: string;
+    text: string;
+};
+
+type Props = CollectionEntry<'blog'>['data'] & {
+    toc?: TocHeading[];
+};
+
+const {
+    title,
+    description,
+    pubDate,
+    updatedDate,
+    heroImage,
+    toc = []
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+
+    <head>
+        <BaseHead
+            title={title}
+            description={description}
+        />
+    </head>
+
+    <body>
+        <Header />
+
+        <main class="article-page">
+
+            <article>
+
+                <header class="article-hero">
+
+                    <div class="article-hero-content">
+
+                        <a href="/blog" class="back-link">
+                            ← Back to Blogs
+                        </a>
+
+                        <h1>{title}</h1>
+
+                        <p class="article-description">
+                            {description}
+                        </p>
+
+                        <div class="article-date">
+
+                            <FormattedDate date={pubDate} />
+
+                            {updatedDate && (
+                                <div class="last-updated">
+                                    Last updated:
+                                    <FormattedDate date={updatedDate} />
+                                </div>
+                            )}
+
+                        </div>
+
+                    </div>
+
+                </header>
+
+                {heroImage && (
+                    <div class="article-image">
+                        <Image
+                            width={1020}
+                            height={510}
+                            src={heroImage}
+                            alt=""
+                        />
+                    </div>
+                )}
+<div class="article-container">
+
+    <div class="article-layout">
+
+        {toc.length > 0 && (
+            <aside class="toc-sidebar">
+
+                <details class="toc-details" open>
+                    <summary>On This Page</summary>
+
+                    <nav aria-label="Table of contents">
+                        <ul>
+                            {toc.map((heading) => (
+                                <li
+                                    class:list={[
+                                        'toc-item',
+                                        { 'toc-subitem': heading.depth === 3 }
+                                    ]}
+                                >
+                                    <a href={`#${heading.slug}`}>
+                                        {heading.text}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                </details>
+
+            </aside>
+        )}
+
+        <div class="article-content">
+            <slot />
+        </div>
+
+    </div>
+
+    <div class="article-footer">
+        <a href="/blog">
+            ← Explore More AI Articles
+        </a>
+    </div>
+
+</div>
+
+            </article>
+
+        </main>
+
+        <Footer />
+    </body>
+</html>

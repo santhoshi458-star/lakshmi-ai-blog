@@ -1,0 +1,29 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import BlogPost from '../../layouts/BlogPost.astro';
+
+export async function getStaticPaths() {
+    const posts = await getCollection('blog');
+
+    return posts.map((post) => ({
+        params: { slug: post.id },
+        props: post,
+    }));
+}
+
+type Props = CollectionEntry<'blog'>;
+
+const post = Astro.props;
+
+// Get article content and headings
+const { Content, headings } = await render(post);
+
+// Include only H2 and H3 headings
+const toc = headings.filter(
+    (heading) => heading.depth === 2 || heading.depth === 3
+);
+---
+
+<BlogPost {...post.data} toc={toc}>
+    <Content />
+</BlogPost>

@@ -1,0 +1,51 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+---
+
+<html lang="en">
+  <head>
+    <BaseHead
+      title={`Projects | ${SITE_TITLE}`}
+      description={SITE_DESCRIPTION}
+    />
+  </head>
+
+  <body>
+    <Header />
+
+    <main>
+      <h1>AI Projects</h1>
+
+      <p>
+        Explore practical AI and Machine Learning
+        projects with real-world applications.
+      </p>
+
+      <h2>Retrieval-Augmented Generation (RAG)</h2>
+
+      <p>
+        Learn how to build intelligent question-answering
+        applications using LLMs and vector databases.
+      </p>
+
+      <h2>Agentic AI</h2>
+
+      <p>
+        Explore AI agents, tool calling,
+        orchestration, and multi-agent systems.
+      </p>
+
+      <h2>Machine Learning</h2>
+
+      <p>
+        Discover hands-on machine learning
+        projects using Python.
+      </p>
+    </main>
+
+    <Footer />
+  </body>
+</html>

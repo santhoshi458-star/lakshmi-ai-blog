@@ -1,0 +1,47 @@
+---
+import { SITE_TITLE } from '../consts';
+import '../styles/header.css';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const navigation = [
+  { label: 'Home', href: '/' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'AI Kid Zone', href: '/aikidzone' },
+  { label: 'About', href: '/about' },
+];
+
+function isActive(href: string) {
+  if (href === '/') {
+    return currentPath === '/';
+  }
+
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+  <div class="header-container">
+
+    <a href="/" class="site-logo" aria-label="AI Learning Hub Home">
+      <span class="logo-icon">✦</span>
+      <span>{SITE_TITLE}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      {
+        navigation.map((item) => (
+          <a
+            href={item.href}
+            class:list={['nav-link', { active: isActive(item.href) }]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+  </div>
+</header>
